@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampoNica | Soluciones Industriales Agrícolas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        :root { 
+            --dark-bg: #0f1111; 
+            --card-bg: #1a1d1d; 
+            --accent-green: #2ecc71; 
+            --industrial-gray: #2c3e50;
+            --text-light: #e0e0e0;
+        }
+
+        body { 
+            background-color: var(--dark-bg); 
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Empresarial */
+        .navbar { background-color: rgba(0,0,0,0.9) !important; border-bottom: 2px solid var(--accent-green); }
+        
+        /* Hero Section Premium */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url("{{ url_for('static', filename='img/fondo.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0;
+            border-bottom: 1px solid var(--industrial-gray);
+        }
+
+        .btn-industrial {
+            background-color: var(--accent-green);
+            color: black;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 40px;
+            border: none;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-industrial:hover { 
+            background-color: white; 
+            box-shadow: 0 0 20px var(--accent-green);
+            color: black;
+        }
+
+        /* Tarjetas y Secciones Oscuras */
+        .card-dark {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            color: white;
+            transition: 0.3s;
+        }
+        .card-dark:hover { border-color: var(--accent-green); }
+
+        .section-title {
+            border-left: 5px solid var(--accent-green);
+            padding-left: 15px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Estilo del Carrusel */
+        .carousel-item img {
+            height: 550px;
+            object-fit: cover;
+            filter: grayscale(20%) brightness(60%);
+        }
+
+        /* Formulario de Cotización */
+        .form-control, .form-select {
+            background-color: #000;
+            border: 1px solid #444;
+            color: white;
+        }
+        .text-muted-custom {
+        color: #d1d1d1 !important; /* Gris muy claro, casi blanco */
+        line-height: 1.6;
+        font-size: 1.05rem;
+    }
+
+    .card-dark h3 {
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    /* Efecto hover para los iconos de valores */
+    .bi-shield-shaded, .bi-cpu, .bi-moisture, .bi-truck {
+        transition: 0.3s;
+    }
+    .bi-cpu:hover {
+        color: #fff !important;
+        filter: drop-shadow(0 0 8px var(--accent-green));
+    }
+    /* ... tus estilos anteriores ... */
+
+    /* Forzar que el placeholder sea visible (Gris claro) */
+    .custom-placeholder::placeholder {
+        color: #adb5bd !important;
+        opacity: 1;
+    }
+
+    /* Estilo para los textos informativos en el área oscura */
+    #cotizador p.text-light {
+        color: #e9ecef !important; /* Gris casi blanco */
+    }
+
+    /* Estilo para que los campos de entrada resalten al escribir */
+    .form-control:focus, .form-select:focus {
+        background-color: #000 !important;
+        color: #fff !important;
+        border-color: var(--accent-green) !important;
+        box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25);
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #050505;
+            border-color: var(--accent-green);
+            color: white;
+            box-shadow: none;
+        }
+
+        /* Acordeón Industrial */
+        .accordion-item { background-color: var(--card-bg); border: 1px solid #333; color: white; }
+        .accordion-button { background-color: var(--card-bg); color: white; }
+        .accordion-button:not(.collapsed) { background-color: #222; color: var(--accent-green); }
+        .accordion-button::after { filter: invert(1); }
+
+        /* Perfil Manuel Solís */
+        .dev-profile img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 4px solid var(--accent-green);
+        }
+
+        /* Footer */
+        footer { background-color: #000; border-top: 1px solid #222; padding: 50px 0; }
+        .social-icon { font-size: 1.8rem; color: var(--text-light); transition: 0.3s; }
+        .social-icon:hover { color: var(--accent-green); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span style="color: var(--accent-green);">CAMPO</span>NICA <small class="fw-light" style="font-size: 0.6em;">INDUSTRIAL</small>
+            </a>
+            <div class="ms-auto d-none d-md-block">
+                <a href="#cotizador" class="btn btn-outline-success btn-sm px-3">TERMINAL DE COTIZACIÓN</a>
+            </div>
+        </div>
+    </nav>
+
+   <header class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-2 fw-bold mb-3" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.8);">
+            SISTEMAS DE <span style="color: var(--accent-green);">ALTA PRECISIÓN</span>
+        </h1>
+        <p class="lead mb-5 fw-bold text-white" style="text-shadow: 1px 1px 5px rgba(0,0,0,1); max-width: 800px; margin-left: auto; margin-right: auto;">
+            Optimización industrial para granos básicos en el Occidente de Nicaragua.
+        </p>
+        <a href="#cotizador" class="btn btn-industrial shadow-lg">Iniciar Cálculo</a>
+    </div>
+</header>
+
+    <section class="container py-5 mt-5">
+        <h2 class="section-title">Ingeniería de Procesos</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card card-dark p-4 h-100">
+                    <i class="bi bi-moisture fs-1 text-success mb-3"></i>
+                    <h5 class="fw-bold">Pre-Limpieza</h5>
+                    <p class="small opacity-75">Extracción automatizada de impurezas sólidas mediante cribas calibradas.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-dark p-4 h-100">
+                    <i class="bi bi-wind fs-1 text-success mb-3"></i>
+                    <h5 class="fw-bold">Clasificación Neumática</h5>
+                    <p class="small opacity-75">Separación por densidad para garantizar granos de peso y calidad uniforme.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-dark p-4 h-100">
+                    <i class="bi bi-shield-check fs-1 text-success mb-3"></i>
+                    <h5 class="fw-bold">Control de Calidad</h5>
+                    <p class="small opacity-75">Acabado premium para productos de exportación y consumo nacional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="section-title">Planta Industrial León</h2>
+        <div id="carouselCampoNica" class="carousel slide shadow-lg" data-bs-ride="carousel">
+            <div class="carousel-inner rounded-4 border border-secondary">
+                <div class="carousel-item active">
+                    <img src="{{ url_for('static', filename='img/establecimiento.jpg') }}" class="d-block w-100" alt="Planta Principal">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='img/arroz.jpg') }}" class="d-block w-100" alt="Línea de Maquinaria">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background-color: #0a0c0c; border-top: 1px solid #222;">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card card-dark p-4 h-100 border-start border-4 border-success">
+                    <h3 class="fw-bold text-success mb-3"><i class="bi bi-target me-2"></i>Nuestra Misión</h3>
+                    <p class="text-muted-custom">
+                        Brindar soluciones tecnológicas de alta precisión en el procesamiento de granos básicos, 
+                        asegurando la máxima rentabilidad para los productores de Occidente a través de procesos 
+                        eficientes, transparentes y de calidad industrial.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-dark p-4 h-100 border-start border-4 border-info">
+                    <h3 class="fw-bold text-info mb-3"></i>Nuestra Visión</h3>
+                    <p class="text-muted-custom">
+                        Ser el referente tecnológico y logístico en el sector agrícola de Nicaragua para el año 2030, 
+                        impulsando la modernización del campo y elevando los estándares de comercialización de nuestras cosechas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 text-center">
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-shield-shaded text-success fs-2"></i>
+                <p class="mt-2 fw-bold small text-uppercase">Integridad</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-cpu text-success fs-2"></i>
+                <p class="mt-2 fw-bold small text-uppercase">Innovación</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-moisture text-success fs-2"></i>
+                <p class="mt-2 fw-bold small text-uppercase">Precisión</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-truck text-success fs-2"></i>
+                <p class="mt-2 fw-bold small text-uppercase">Eficiencia</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="cotizador" class="py-5" style="background-color: #121414;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start">
+                <h2 class="section-title">Cotizador Industrial</h2>
+                <p class="text-light opacity-75">Procese su volumen de cosecha con transparencia. Beneficios exclusivos para cargas superiores a 100 quintales.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="card card-dark p-4 rounded-4 shadow-lg border-success">
+                    <form id="cotizadorForm">
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold text-success">Materia Prima</label>
+                            <select id="granoSelect" class="form-select form-select-lg bg-black text-white border-secondary">
+                                <option value="" selected disabled>Seleccione Grano...</option>
+                                {% for g in granos %}
+                                <option value="{{ g.id }}">{{ g.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-uppercase fw-bold text-success">Volumen (QQ)</label>
+                            <input type="number" id="quintalesInput" 
+                                   class="form-control form-control-lg bg-black text-white border-secondary custom-placeholder" 
+                                   placeholder="Cantidad de quintales"
+                                   style="color: white !important;">
+                        </div>
+                        <div id="resultadoArea" class="p-3 rounded border border-success d-none bg-black">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small text-light">COSTO OPERATIVO:</span> 
+                                <span class="fw-bold text-success">C$ <span id="resTotal">0</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="small text-light">MERMA APLICADA (NETO):</span> 
+                                <span class="fw-bold text-info"><span id="resSalida">0</span> QQ</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h2 class="section-title">Especificaciones Técnicas</h2>
+                <div class="accordion" id="accordionFAQ">
+                    <div class="accordion-item shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Rendimiento y Tiempos
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                            <div class="accordion-body opacity-75">
+                                Nuestra capacidad instalada permite procesar hasta 500 quintales diarios con pesaje electrónico verificado.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item shadow-sm mt-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Logística de Recepción
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                            <div class="accordion-body opacity-75">
+                                Facilitamos la descarga mecanizada para optimizar los tiempos de flete de su transporte.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="card card-dark p-4 border-success h-100 d-flex flex-column justify-content-center">
+                    <h3 class="fw-bold text-success mb-3">Contacto Directo</h3>
+                    <p class="small opacity-75 mb-4">¿Necesita asistencia técnica inmediata?</p>
+                    <a href="https://wa.me/50585180881" target="_blank" class="btn btn-industrial w-100">
+                        <i class="bi bi-whatsapp me-2"></i> WhatsApp Business
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="dev-profile p-5 card-dark rounded-4 text-center shadow">
+                    <img src="{{ url_for('static', filename='img/manuel.jpg') }}" class="rounded-circle mb-4" alt="Ing. Manuel Solís">
+                    <h2 class="fw-bold">Ing. Manuel Solís</h2>
+                    <p class="text-success mb-3 fw-bold fs-5">Jefe de la Empresa</p>
+                    <p class="opacity-75 px-lg-5">
+                        Estamos plenamente comprometidos con la evolución tecnológica del sector agrícola nicaragüense. Mi visión es integrar soluciones de ingeniería que transformen el esfuerzo de nuestros productores en productos de calidad mundial, garantizando siempre la eficiencia energética y la máxima rentabilidad para el campo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="section-title text-center">Centro Logístico</h2>
+        <div class="card card-dark p-3 rounded-4 shadow">
+            <div class="map-container overflow-hidden rounded-3">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d606.8919772513252!2d-86.87004322787823!3d12.430752238198366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2sni!4v1772411456884!5m2!1ses!2sni" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="mt-3 text-center opacity-75 small">Ubicación: Puente la granja 1/2c. al sur, León, Nicaragua.</div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <div class="mb-4">
+                <a href="https://facebook.com/camponica" target="_blank" class="social-icon mx-3"><i class="bi bi-facebook"></i></a>
+                <a href="https://wa.me/50585180881" target="_blank" class="social-icon mx-3"><i class="bi bi-whatsapp"></i></a>
+            </div>
+            <p class="mb-1 fw-bold text-uppercase">CampoNica © 2026</p>
+            <p class="small opacity-50">Ingeniería Aplicada al Agro</p>
+            <hr class="w-25 mx-auto border-secondary opacity-25 my-4">
+            <p class="small">Plataforma diseñada y desarrollada íntegramente por <br> <span class="text-white fw-bold">Ing. Manuel Solís</span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const granoSelect = document.getElementById('granoSelect');
+        const quintalesInput = document.getElementById('quintalesInput');
+
+        const actualizarCalculo = async () => {
+            const granoId = granoSelect.value;
+            const quintales = quintalesInput.value;
+            if (granoId && quintales > 0) {
+                try {
+                    const response = await fetch('/api/calcular', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ grano_id: granoId, quintales: quintales })
+                    });
+                    const data = await response.json();
+                    document.getElementById('resTotal').innerText = data.total;
+                    document.getElementById('resSalida').innerText = data.salida_estimada;
+                    document.getElementById('resultadoArea').classList.remove('d-none');
+                } catch (error) { console.error("Error:", error); }
+            }
+        };
+        granoSelect.addEventListener('change', actualizarCalculo);
+        quintalesInput.addEventListener('input', actualizarCalculo);
+    </script>
+</body>
+</html>
